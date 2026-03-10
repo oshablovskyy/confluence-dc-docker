@@ -37,7 +37,8 @@ start: ## Start Confluence and PostgreSQL containers
 	$(COMPOSE) up -d
 	@echo ""
 	@echo "Confluence is starting up..."
-	@echo "This may take 2-3 minutes or more on first launch."
+	@echo "Usually this may take up to 5 minutes or 7-10 minutes or more on first launch."
+	@echo "Do not hesitate to explore the logs with 'make logs' or 'make logs-confluence' to see the progress and know when it's ready."
 	@echo "Access Confluence at: http://localhost:$${CONFLUENCE_PORT:-8090}"
 
 stop: ## Stop all containers (data preserved)

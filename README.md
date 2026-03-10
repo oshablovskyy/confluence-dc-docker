@@ -1,10 +1,11 @@
 # Confluence Data Center - Local Instance
 
-This project helps you to start/manage Confluence Data Center evaluation instance using Docker Compose, so your can test your scenarios on local real Confluence DC instance.
+This project helps you to start/manage Confluence Data Center evaluation instance using Docker Compose, so your can test your scenarios on local real Confluence DC instance.  
+For example, it could be useful for development activities, backup/recovery scenarios validation, etc
 
 ## Prerequisites
 
-- Docker Desktop (or Docker Engine + Docker Compose v2)
+- Docker Desktop (or Docker Engine + Docker Compose v2) or Rancher Desktop or other alternatives (whatever that helps you run docker and supports docker compose)
 - **Docker Desktop memory: 6 GB minimum** (Settings > Resources > Memory)
 - An Atlassian account for generating a free trial license
 
@@ -26,7 +27,7 @@ make start
 ### 3. Setup Wizard (one time operation)
 
 1. Open http://localhost:8090 in your browser
-2. Wait for Confluence to finish starting (2-3 minutes on first launch)
+2. Wait for Confluence to finish starting (usual start might take up to 5 minutes or 7-10 minutes or more on first launch) 
 3. Select **Trial installation**
 4. When prompted for a license:
    - Go to https://my.atlassian.com/license/evaluation
@@ -34,7 +35,7 @@ make start
    - Copy the **Server ID** shown in the setup wizard
    - Generate and paste the trial license key
 5. Configure cluster: keep defaults as "Non-clustered (single node)"
-6. If appears - it depends on atlassian docker version.  
+6. If appears (it depends on atlassian docker version)  
 On the **database configuration** page, select **Direct JDBC** and enter:
    - Driver Class Name: `org.postgresql.Driver`
    - Database URL: `jdbc:postgresql://postgres:5432/confluence`
@@ -49,11 +50,11 @@ On the **database configuration** page, select **Direct JDBC** and enter:
 9. Create your admin account
 10. Press "Start" button
 11. Create a space to store your work and publish first page
-12. Confluence is ready
+12. Confluence is ready in general. Optionally you might want to review/tune settings in Confluence administration/User profile/User settings/etc 
 
 
 ### Verification
-Start time is vary depends on your workstation capacity, sometimes you have to **wait up to 5 minutes**
+Start time is vary depends on your workstation capacity, you have to wait, because **usual start might take up to 5 minutes or 7-10 minutes or more on first launch**
 ```bash
 # First run, status before configuration wizard execution
 % curl http://localhost:8090/status
@@ -61,8 +62,7 @@ Start time is vary depends on your workstation capacity, sometimes you have to *
 # Next runs
 % curl http://localhost:8090/status
 {"state":"RUNNING"}%
-```
-
+``` 
 
 
 ## Make Targets
